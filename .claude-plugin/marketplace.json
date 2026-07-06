@@ -1,5 +1,6 @@
 {
   "name": "yumi-skills",
+  "description": "Yumi's personal skills collection: Nuxt / Vue / Vite / pnpm frontend skills and dev tools",
   "owner": {
     "name": "yumiyang"
   },
