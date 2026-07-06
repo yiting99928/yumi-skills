@@ -1,0 +1,13 @@
+{
+  "name": "yumi-skills",
+  "owner": {
+    "name": "yumiyang"
+  },
+  "plugins": [
+    {
+      "name": "yumi-skills",
+      "source": "./plugins/yumi-skills",
+      "description": "Curated dev skills: Nuxt / Vue / Vite / pnpm / web design guidelines + skill-creator, mcp-builder, webapp-testing"
+    }
+  ]
+}
