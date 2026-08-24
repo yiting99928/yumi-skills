@@ -18,6 +18,8 @@
 | `skill-creator` | [anthropics/skills](https://github.com/anthropics/skills) | Apache 2.0 | 建立與優化 skill |
 | `mcp-builder` | anthropics/skills | Apache 2.0 | 開發 MCP server |
 | `webapp-testing` | anthropics/skills | Apache 2.0 | Playwright 本地網頁測試 |
+| `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | `/grill-me` 入口:動手前連環訪談,把計畫盤到沒有隱含假設 |
+| `grilling` | mattpocock/skills | MIT | 訪談主體(model-invoked,說「grill me」也會觸發) |
 
 ### 腳本安裝(授權不可再散布,現抓官方 repo)
 
@@ -39,11 +41,12 @@
 ## 更新
 
 - 更新本 repo 的 skills 後 push;其他機器在 `/plugin` 的 marketplace 按重新整理即可。
-- 上游有更新時,重新從 antfu/skills、anthropics/skills 複製對應資料夾進來。
+- 上游有更新時,重新從 antfu/skills、anthropics/skills、mattpocock/skills 複製對應資料夾進來。
 
 ## 授權
 
 - antfu/skills 來源:MIT,全文見 [LICENSES/antfu-skills-MIT.md](LICENSES/antfu-skills-MIT.md)
+- mattpocock/skills 來源(grill-me / grilling):MIT,全文見 [LICENSES/mattpocock-skills-MIT.md](LICENSES/mattpocock-skills-MIT.md)
 - anthropics/skills 來源(skill-creator / mcp-builder / webapp-testing):Apache 2.0,
   各 skill 資料夾內附 `LICENSE.txt`
 - 文件類 skills(docx/xlsx/pptx/pdf)為 Anthropic 限制性授權,不隨本 repo 散布
