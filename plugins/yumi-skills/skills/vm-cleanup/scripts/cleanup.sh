@@ -4,7 +4,7 @@
 # 用法：
 #   bash cleanup.sh --safe                       # 預覽三項安全清理
 #   bash cleanup.sh --safe --apply               # 執行三項安全清理
-#   bash cleanup.sh --image node:22-slim --apply # 刪指定 image（有容器引用會跳過）
+#   bash cleanup.sh --image redis:7.2.4 --apply  # 刪指定 image（有容器或檔案引用會跳過）
 #   bash cleanup.sh --git-gc /opt/projects/syno_web4.0 --apply
 #
 # 項目：
@@ -12,9 +12,11 @@
 #   --npm            npm 快取
 #   --vscode         沒在跑的舊版 vscode-server
 #   --safe           = --build-cache --npm --vscode
-#   --image REF      刪除指定 image（可重複）；任何容器（含已停止）引用就跳過
+#   --image REF      刪除指定 image（可重複）；有容器（含已停止）或檔案引用就跳過
 #   --git-gc PATH    對指定 repo 低優先序跑 git gc（可重複）
 set -u
+source "$(dirname "$0")/lib-refs.sh"
+_ref_build_list  # 候選檔案清單只建一次
 
 APPLY=0; DO_BUILD=0; DO_NPM=0; DO_VSCODE=0; IMAGES=(); REPOS=()
 while [ $# -gt 0 ]; do
@@ -89,6 +91,8 @@ if [ ${#IMAGES[@]} -gt 0 ]; then
     id=$(docker image inspect --format '{{.Id}}' "$ref" 2>/dev/null) || { echo "  不存在：$ref"; continue; }
     if echo "$used_ids" | grep -qxF "$id"; then
       echo "  跳過（有容器引用）：$ref"
+    elif refs=$(image_refs "$ref"); [ -n "$refs" ]; then
+      echo "  跳過（有檔案引用）：$ref"; echo "$refs" | sed 's/^/      /'
     else
       size=$(docker image inspect --format '{{.Size}}' "$ref" | awk '{printf "%.0fMB", $1/1e6}')
       run "docker rmi $ref（$size）" sh -c "docker rmi '$ref' >/dev/null && echo '  已刪除'"

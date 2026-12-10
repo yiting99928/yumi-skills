@@ -1,6 +1,6 @@
 {
   "name": "yumi-skills",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Curated dev skills: Nuxt / Vue / Vite / pnpm / web design guidelines + skill-creator, mcp-builder, webapp-testing, grill-me, vm-cleanup",
   "author": {
     "name": "yumiyang"
