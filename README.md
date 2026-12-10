@@ -20,6 +20,7 @@
 | `webapp-testing` | anthropics/skills | Apache 2.0 | Playwright 本地網頁測試 |
 | `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | `/grill-me` 入口:動手前連環訪談,把計畫盤到沒有隱含假設 |
 | `grilling` | mattpocock/skills | MIT | 訪談主體(model-invoked,說「grill me」也會觸發) |
+| `vm-cleanup` | 自製 | — | 盤點並清理開發 VM 的磁碟與記憶體(Docker、vscode-server、快取、git gc) |
 
 ### 腳本安裝(授權不可再散布,現抓官方 repo)
 
